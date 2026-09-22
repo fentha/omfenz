@@ -1780,17 +1780,17 @@
                     <span>Dipilih untuk aktivitas belajar anak di rumah</span>
                 </div>
                 <div class="hero-price-label">Sekali Bayar, Akses Selamanya</div>
-                <p class="hero-price">Rp 49.000</p>
+                <p class="hero-price">Rp 39.000</p>
                 <div class="countdown-box" data-countdown>
                     <strong>Promo Diskon Rp100.000 Berakhir Dalam:</strong>
-                    <p>Ambil sebelum timer habis agar harga spesial Rp49.000 tetap aktif hari ini.</p>
+                    <p>Ambil sebelum timer habis agar harga spesial Rp39.000 tetap aktif hari ini.</p>
                     <div class="countdown-timer" aria-label="Sisa waktu promo hari ini">
                         <div class="countdown-unit"><span data-countdown-hours>00</span><small>Jam</small></div>
                         <div class="countdown-unit"><span data-countdown-minutes>00</span><small>Menit</small></div>
                         <div class="countdown-unit"><span data-countdown-seconds>00</span><small>Detik</small></div>
                     </div>
                     <span class="countdown-note">Setelah promo berakhir, harga dapat kembali ke harga normal
-                        Rp149.000.</span>
+                        Rp139.000.</span>
                 </div>
                 <div class="trust-badges">
                     <div class="trust-badge"><svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1834,8 +1834,8 @@
                             </div>
                             <button type="submit" id="btn-checkout" class="cta-button w-100"
                                 style="border:none; margin-top: 10px;"
-                                onclick="if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {value: 49000, currency: 'IDR'});">
-                                LANJUT PEMBAYARAN RP 49.000
+                                onclick="if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {value: 39000, currency: 'IDR'});">
+                                LANJUT PEMBAYARAN RP 39.000
                             </button>
                             <div class="mt-2 text-center" style="font-size: 0.8rem; color: #166534;">
                                 💡 <strong>Rekomendasi:</strong> Pilih <strong>QRIS</strong> saat bayar untuk proses instan tanpa tambahan biaya apapun.
@@ -1910,7 +1910,7 @@
                 <strong class="d-block fs-6 mb-3">Cara Pemesanan Sangat Mudah & Otomatis:</strong>
                 <ol class="mb-3 ps-3">
                     <li>Isi formulir pemesanan di atas (<strong>Nama, Email Aktif &amp; No. WhatsApp</strong>).</li>
-                    <li>Klik tombol hijau <strong>LANJUT PEMBAYARAN RP 49.000</strong>.</li>
+                    <li>Klik tombol hijau <strong>LANJUT PEMBAYARAN RP 39.000</strong>.</li>
                     <li>Pilih metode pembayaran favorit (<strong>QRIS, Virtual Account Bank, E-Wallet, atau Minimarket</strong>).</li>
                     <li>Selesaikan pembayaran sesuai petunjuk yang muncul di layar.</li>
                     <li><strong>Selesai!</strong> Link akses Google Drive (99.000++ aktivitas anak) langsung otomatis dikirim ke email Bunda detik itu juga.</li>
@@ -1981,7 +1981,7 @@
     <div class="sticky-cta">
         <div class="sticky-cta-row">
             <a href="#checkout-form-section" class="cta-button" style="flex: 1;">BELI
-                RP49.000</a>
+                RP39.000</a>
             <button class="share-btn-sticky" type="button" data-share-trigger
                 aria-label="Bagikan halaman aktivitas anak">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1993,7 +1993,7 @@
                 </svg>
             </button>
         </div>
-        <p class="sticky-note">Harga promo Rp49.000. Akses instan dikirim ke email.</p>
+        <p class="sticky-note">Harga promo Rp39.000. Akses instan dikirim ke email.</p>
     </div>
 
     <div class="share-backdrop" data-share-backdrop hidden></div>

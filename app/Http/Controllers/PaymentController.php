@@ -20,7 +20,7 @@ class PaymentController extends Controller
             'phone' => 'required|string|max:20',
         ]);
 
-        $amount = 49000; // Harga produk
+        $amount = 39000; // Harga produk
 
         // Cek apakah ada order pending yang sudah punya payment_url untuk email ini
         $existingOrder = Order::where('email', $request->email)
@@ -179,7 +179,7 @@ class PaymentController extends Controller
             'phone' => 'required|string|max:20',
         ]);
 
-        $amount = 49000; // Harga produk
+        $amount = 39000; // Harga produk
 
         // Cek apakah ada order pending yang sudah punya payment_url untuk email ini
         $existingOrder = Order::where('email', $request->email)

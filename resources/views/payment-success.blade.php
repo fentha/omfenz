@@ -23,7 +23,7 @@
         'https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '2123472395268686');
         fbq('track', 'PageView');
-        fbq('track', 'Purchase', {value: 49000, currency: 'IDR'});
+        fbq('track', 'Purchase', {value: 39000, currency: 'IDR'});
     </script>
     <noscript><img height="1" width="1" style="display:none"
         src="https://www.facebook.com/tr?id=2123472395268686&ev=PageView&noscript=1"
