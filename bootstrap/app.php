@@ -18,5 +18,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
-        //
+        $exceptions->report(function (\Throwable $e) {
+            try {
+                \App\Services\TelegramNotifier::notifyError($e);
+            } catch (\Throwable) {
+                // Never let Telegram notification failure disrupt error logging.
+            }
+        });
     })->create();
