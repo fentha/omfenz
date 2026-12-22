@@ -1471,23 +1471,71 @@
             font-size: 14px;
         }
 
-        /* Smooth fade transition khusus untuk carousel preview worksheet */
-        #previewWorksheetCarousel .carousel-item {
-            transition: opacity 0.45s ease-in-out;
-        }
-        #previewWorksheetCarousel .carousel-item.active {
-            opacity: 1;
-        }
-        #previewWorksheetCarousel .preview-slide-img {
+        /* Instant GPU cross-fade slider untuk preview worksheet (0ms delay saat klik) */
+        .preview-slider {
+            position: relative;
             width: 100%;
             height: 440px;
-            object-fit: contain;
             background: #ffffff;
+            overflow: hidden;
+            border-radius: 12px;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .preview-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+        .preview-slide.is-active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+        .preview-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
             display: block;
         }
+        .preview-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.45);
+            color: #ffffff;
+            font-size: 24px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .preview-nav-btn:hover {
+            background: rgba(15, 23, 42, 0.72);
+        }
+        .preview-nav-prev { left: 10px; }
+        .preview-nav-next { right: 10px; }
         @media (max-width: 576px) {
-            #previewWorksheetCarousel .preview-slide-img {
+            .preview-slider {
                 height: 360px;
+            }
+            .preview-nav-btn {
+                width: 34px;
+                height: 34px;
+                font-size: 22px;
             }
         }
     </style>
@@ -1580,43 +1628,86 @@
 
             <h2 class="section-title">Intip Contoh Isi Lembar Aktivitas:</h2>
             <div class="rounded-4 border bg-light p-2 p-sm-3 shadow-sm mb-2">
-                <div id="previewWorksheetCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3800" data-bs-touch="true">
-                    <div class="carousel-inner rounded-3 bg-white">
-                        @php
-                            $previewLabels = [
-                                1 => 'Urutan Angka (1–20)',
-                                2 => 'Pesta Angka — Latihan Perkalian',
-                                3 => 'Penjumlahan 3 Digit',
-                                4 => 'Latihan Menulis Kata Bahasa Inggris',
-                                5 => 'Pencocokan Kendaraan',
-                                6 => 'Menghitung & Mencocokkan Gambar',
-                                7 => 'Menebalkan Angka (Tracing)',
-                                8 => 'Hitung Jumlah Sayuran & Gunting Tempel',
-                                9 => 'Menghitung Buah (Ten Frame)',
-                                10 => 'Matematika Prasekolah — Pengurangan & Mewarnai',
-                            ];
-                        @endphp
-                        @foreach ($previewLabels as $idx => $label)
-                            <div class="carousel-item {{ $idx === 1 ? 'active' : '' }}">
-                                <img src="{{ url('assets/aktivitas-anak/preview-' . $idx . '.webp') }}"
-                                    class="preview-slide-img"
-                                    alt="Contoh lembar aktivitas: {{ $label }}"
-                                    decoding="async">
-                                <div class="text-center small fw-bold text-secondary py-2 px-2 border-top bg-white">
-                                    {{ $idx }} / {{ count($previewLabels) }} &bull; {{ $label }}
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                    <button class="carousel-control-prev" type="button" data-bs-target="#previewWorksheetCarousel" data-bs-slide="prev" aria-label="Slide sebelumnya">
-                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                    </button>
-                    <button class="carousel-control-next" type="button" data-bs-target="#previewWorksheetCarousel" data-bs-slide="next" aria-label="Slide berikutnya">
-                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                    </button>
+                @php
+                    $previewLabels = [
+                        1 => 'Urutan Angka (1–20)',
+                        2 => 'Pesta Angka — Latihan Perkalian',
+                        3 => 'Penjumlahan 3 Digit',
+                        4 => 'Latihan Menulis Kata Bahasa Inggris',
+                        5 => 'Pencocokan Kendaraan',
+                        6 => 'Menghitung & Mencocokkan Gambar',
+                        7 => 'Menebalkan Angka (Tracing)',
+                        8 => 'Hitung Jumlah Sayuran & Gunting Tempel',
+                        9 => 'Menghitung Buah (Ten Frame)',
+                        10 => 'Matematika Prasekolah — Pengurangan & Mewarnai',
+                    ];
+                @endphp
+                <div class="preview-slider" id="previewSlider" aria-label="Contoh isi lembar aktivitas">
+                    @foreach ($previewLabels as $idx => $label)
+                        <div class="preview-slide {{ $idx === 1 ? 'is-active' : '' }}" data-slide-label="{{ $label }}">
+                            <img src="{{ url('assets/aktivitas-anak/preview-' . $idx . '.webp') }}"
+                                alt="Contoh lembar aktivitas: {{ $label }}"
+                                decoding="async">
+                        </div>
+                    @endforeach
+                    <button class="preview-nav-btn preview-nav-prev" type="button" id="previewPrevBtn" aria-label="Slide sebelumnya">&#8249;</button>
+                    <button class="preview-nav-btn preview-nav-next" type="button" id="previewNextBtn" aria-label="Slide berikutnya">&#8250;</button>
+                </div>
+                <div class="text-center small fw-bold text-secondary py-2 px-2 mt-2 rounded-3 bg-white border" id="previewCaption">
+                    1 / {{ count($previewLabels) }} &bull; {{ $previewLabels[1] }}
                 </div>
             </div>
             <p class="text-center text-secondary small mb-0">Geser kiri/kanan untuk melihat contoh lainnya &mdash; semua desain HD siap cetak A4.</p>
+            <script>
+                (function () {
+                    const slider = document.getElementById('previewSlider');
+                    if (!slider) return;
+                    const slides = Array.from(slider.querySelectorAll('.preview-slide'));
+                    const caption = document.getElementById('previewCaption');
+                    const prevBtn = document.getElementById('previewPrevBtn');
+                    const nextBtn = document.getElementById('previewNextBtn');
+                    let index = 0;
+                    let timer = null;
+                    let touchStartX = null;
+
+                    function go(nextIndex) {
+                        slides[index].classList.remove('is-active');
+                        index = (nextIndex + slides.length) % slides.length;
+                        slides[index].classList.add('is-active');
+                        if (caption) {
+                            caption.textContent = (index + 1) + ' / ' + slides.length + ' \u2022 ' + (slides[index].dataset.slideLabel || '');
+                        }
+                    }
+
+                    function restartAuto() {
+                        if (timer) clearInterval(timer);
+                        timer = setInterval(() => go(index + 1), 4000);
+                    }
+
+                    prevBtn?.addEventListener('click', () => { go(index - 1); restartAuto(); });
+                    nextBtn?.addEventListener('click', () => { go(index + 1); restartAuto(); });
+
+                    slider.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); });
+                    slider.addEventListener('mouseleave', restartAuto);
+
+                    slider.addEventListener('touchstart', (e) => {
+                        touchStartX = e.changedTouches[0].clientX;
+                        if (timer) clearInterval(timer);
+                    }, { passive: true });
+                    slider.addEventListener('touchend', (e) => {
+                        if (touchStartX !== null) {
+                            const dx = e.changedTouches[0].clientX - touchStartX;
+                            if (Math.abs(dx) > 35) {
+                                go(dx < 0 ? index + 1 : index - 1);
+                            }
+                            touchStartX = null;
+                        }
+                        restartAuto();
+                    }, { passive: true });
+
+                    restartAuto();
+                })();
+            </script>
 
             <div class="divider"></div>
 
