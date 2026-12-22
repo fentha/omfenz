@@ -1471,6 +1471,25 @@
             font-size: 14px;
         }
 
+        /* Smooth fade transition khusus untuk carousel preview worksheet */
+        #previewWorksheetCarousel .carousel-item {
+            transition: opacity 0.45s ease-in-out;
+        }
+        #previewWorksheetCarousel .carousel-item.active {
+            opacity: 1;
+        }
+        #previewWorksheetCarousel .preview-slide-img {
+            width: 100%;
+            height: 440px;
+            object-fit: contain;
+            background: #ffffff;
+            display: block;
+        }
+        @media (max-width: 576px) {
+            #previewWorksheetCarousel .preview-slide-img {
+                height: 360px;
+            }
+        }
     </style>
 
     <!-- Meta Pixel Code -->
@@ -1561,7 +1580,7 @@
 
             <h2 class="section-title">Intip Contoh Isi Lembar Aktivitas:</h2>
             <div class="rounded-4 border bg-light p-2 p-sm-3 shadow-sm mb-2">
-                <div id="previewWorksheetCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500" data-bs-touch="true">
+                <div id="previewWorksheetCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3800" data-bs-touch="true">
                     <div class="carousel-inner rounded-3 bg-white">
                         @php
                             $previewLabels = [
@@ -1580,10 +1599,9 @@
                         @foreach ($previewLabels as $idx => $label)
                             <div class="carousel-item {{ $idx === 1 ? 'active' : '' }}">
                                 <img src="{{ url('assets/aktivitas-anak/preview-' . $idx . '.webp') }}"
-                                    class="d-block w-100"
+                                    class="preview-slide-img"
                                     alt="Contoh lembar aktivitas: {{ $label }}"
-                                    style="max-height: 520px; object-fit: contain; background: #ffffff;"
-                                    @if ($idx > 1) loading="lazy" @endif>
+                                    decoding="async">
                                 <div class="text-center small fw-bold text-secondary py-2 px-2 border-top bg-white">
                                     {{ $idx }} / {{ count($previewLabels) }} &bull; {{ $label }}
                                 </div>
