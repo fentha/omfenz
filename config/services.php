@@ -35,7 +35,7 @@ return [
     ],
 
     'meta' => [
-        'pixel_id' => env('META_PIXEL_ID', '2123472395268686'),
+        'pixel_id' => env('META_PIXEL_ID', '2058094514858689'),
         'capi_token' => env('META_CAPI_ACCESS_TOKEN'),
         'test_event_code' => env('META_CAPI_TEST_EVENT_CODE'),
     ],
