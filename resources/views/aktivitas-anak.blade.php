@@ -1660,7 +1660,7 @@
                             <path d="M7 16l5-12 5 12"></path>
                             <path d="M9 11h6"></path>
                         </svg></span><strong>Bahasa Inggris &amp; Menulis:</strong> Latihan menebalkan huruf, angka,
-                    mewarnai, hingga <em>puzzle</em> asik.</li>
+                    mewarnai, hingga <em>puzzle</em> asyik.</li>
                 <li><span aria-hidden="true"><svg viewBox="0 0 24 24">
                             <circle cx="6" cy="6" r="2"></circle>
                             <circle cx="6" cy="18" r="2"></circle>
@@ -1874,7 +1874,7 @@
                     <div class="card-body p-4 text-start" style="background-color: #ffffff; border-radius: 12px;">
                         {{-- STEP 1: FORM DATA DIRI --}}
                         <div id="qris-step-form">
-                            <h4 class="fw-bold mb-3 text-center" style="color: #2d3748;">Isi Data Pengiriman</h4>
+                            <h4 class="fw-bold mb-3 text-center" style="color: #2d3748;">Isi Data Penerima Akses</h4>
                             <div id="qris-error-alert" class="alert alert-danger d-none"></div>
                             @if (session('error'))
                                 <div class="alert alert-danger">{{ session('error') }}</div>
@@ -2157,7 +2157,7 @@
                         </script>
                     </div>
                 </div>
-                <p class="cta-microcopy">Akses instan langsung dikirim ke email. Bebas virus, siap cetak, dan bisa
+                <p class="cta-microcopy">Akses instan langsung tampil &amp; dikirim ke email. File rapi di Google Drive, siap cetak, dan bisa
                     dibuka dari HP/laptop.</p>
                 <div class="trust-strip">
                     <div class="trust-item">Akses Instan</div>
@@ -2201,7 +2201,7 @@
                     <li>Klik tombol hijau <strong>LANJUT PEMBAYARAN RP 28.000</strong>.</li>
                     <li>Kode <strong>QRIS</strong> langsung muncul di halaman ini (bisa di-download atau scan langsung).</li>
                     <li>Selesaikan pembayaran sesuai nominal unik yang tampil di layar.</li>
-                    <li><strong>Selesai!</strong> Link akses Google Drive (99.000++ aktivitas anak) langsung otomatis dikirim ke email Bunda detik itu juga.</li>
+                    <li><strong>Selesai!</strong> Link akses Google Drive (99.000++ aktivitas anak) langsung tampil di layar &amp; otomatis dikirim ke email Bunda.</li>
                 </ol>
                 <div class="p-2 px-3 rounded-3 mt-3" style="background: #f0fdf4; border: 1px dashed #16a34a; font-size: 0.85rem; color: #166534;">
                     <strong>💡 Rekomendasi Pembayaran:</strong><br>
