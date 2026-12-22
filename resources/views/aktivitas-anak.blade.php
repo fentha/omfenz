@@ -1199,8 +1199,14 @@
             background: rgba(255, 255, 255, .94);
             border-top: 1px solid #e2e8f0;
             backdrop-filter: blur(10px);
-            padding: 11px 14px 13px;
+            padding: 11px 14px calc(13px + env(safe-area-inset-bottom));
             z-index: 20;
+            transition: transform 0.22s ease, opacity 0.22s ease;
+        }
+        .sticky-cta.is-hidden {
+            transform: translate(-50%, 110%);
+            opacity: 0;
+            pointer-events: none;
         }
 
         .sticky-cta .cta-button {
@@ -2340,7 +2346,7 @@
 
         <!-- FOOTER UNTUK VERIFIKASI IPAYMU -->
         <footer class="pt-4 border-top"
-            style="background-color: #f8fafc; text-align: center; font-size: 0.9rem; color: #4a5568; padding-bottom: 100px;">
+            style="background-color: #f8fafc; text-align: center; font-size: 0.9rem; color: #4a5568; padding-bottom: calc(118px + env(safe-area-inset-bottom));">
             <div class="container">
                 <div class="d-flex flex-column flex-sm-row justify-content-between text-start mb-3 gap-4">
                     <div>
@@ -2569,6 +2575,18 @@
                     }
                     closeSheet();
                 });
+            }
+
+            // Sembunyikan sticky bar bawah saat area form/QRIS sedang terlihat di layar HP
+            var stickyCta = document.querySelector('.sticky-cta');
+            var checkoutSection = document.getElementById('checkout-form-section');
+            if (stickyCta && checkoutSection && 'IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        stickyCta.classList.toggle('is-hidden', entry.isIntersecting);
+                    });
+                }, { threshold: 0.1 });
+                observer.observe(checkoutSection);
             }
         });
     </script>
