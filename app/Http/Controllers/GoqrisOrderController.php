@@ -2,12 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\AdminNewOrderMail;
-use App\Mail\AdminOrderPaidMail;
 use App\Mail\OrderSuccessMail;
 use App\Models\Order;
 use App\Services\MailketingService;
 use App\Services\MetaPurchaseService;
+use App\Services\TelegramNotifier;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -128,9 +127,9 @@ class GoqrisOrderController extends Controller
             ]);
 
             try {
-                MailketingService::sendMailable('fenthalari@gmail.com', new AdminNewOrderMail($order));
+                TelegramNotifier::notifyNewOrder($order);
             } catch (\Throwable $e) {
-                Log::warning('Gagal kirim email notifikasi admin omfenz: ' . $e->getMessage());
+                Log::warning('Gagal kirim notifikasi Telegram order baru omfenz: ' . $e->getMessage());
             }
 
             return response()->json($this->formatOrderResponse($order->fresh()));
@@ -249,10 +248,9 @@ class GoqrisOrderController extends Controller
                 }
 
                 try {
-                    MailketingService::sendMailable('fenthalari@gmail.com', new AdminOrderPaidMail($order));
-                    Log::info('Email konfirmasi lunas admin terkirim untuk order: ' . $order->id);
+                    TelegramNotifier::notifyOrderPaid($order);
                 } catch (\Throwable $e) {
-                    Log::warning('Gagal kirim email konfirmasi lunas admin: ' . $e->getMessage(), ['order_id' => $order->id]);
+                    Log::warning('Gagal kirim notifikasi Telegram lunas admin: ' . $e->getMessage(), ['order_id' => $order->id]);
                 }
 
                 try {
