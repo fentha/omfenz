@@ -1903,7 +1903,7 @@
                                     LANJUT PEMBAYARAN RP 28.000
                                 </button>
                                 <div class="mt-2 text-center" style="font-size: 0.8rem; color: #166534;">
-                                    💡 <strong>QRIS Otomatis:</strong> Scan langsung di halaman ini, verifikasi instan 24 jam.
+                                    💡 <strong>QRIS Otomatis:</strong> Scan langsung di halaman ini, terverifikasi otomatis dalam hitungan detik.
                                 </div>
 
                                 <div class="mt-3 text-center">
