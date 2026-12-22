@@ -1993,6 +1993,11 @@
                                     style="border:none; margin-top: 10px;">
                                     BAYAR VIA QRIS RP 28.000
                                 </button>
+                                <div id="qris-loading-note" class="d-none mt-2 p-2 px-3 rounded-3 text-center fw-bold"
+                                    style="background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.82rem;">
+                                    <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                                    Mohon tunggu sebentar, sedang menyiapkan kode QRIS otomatis untuk Anda...
+                                </div>
                                 <div class="mt-2 text-center" style="font-size: 0.8rem; color: #166534;">
                                     💡 <strong>QRIS Otomatis:</strong> Scan langsung di halaman ini, terverifikasi otomatis dalam hitungan detik.
                                 </div>
@@ -2075,6 +2080,7 @@
                             (function () {
                                 const form = document.getElementById('qris-checkout-form');
                                 const btn = document.getElementById('btn-checkout');
+                                const loadingNote = document.getElementById('qris-loading-note');
                                 const errorAlert = document.getElementById('qris-error-alert');
                                 const stepForm = document.getElementById('qris-step-form');
                                 const stepPay = document.getElementById('qris-step-pay');
@@ -2169,7 +2175,8 @@
                                     errorAlert.classList.add('d-none');
                                     if (btn.disabled) return;
                                     btn.disabled = true;
-                                    btn.textContent = 'MEMBUAT QRIS...';
+                                    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Mohon tunggu, membuat QRIS...';
+                                    if (loadingNote) loadingNote.classList.remove('d-none');
 
                                     if (typeof fbq === 'function') {
                                         fbq('track', 'InitiateCheckout', { value: 28000, currency: 'IDR' });
@@ -2219,6 +2226,7 @@
                                     } finally {
                                         btn.disabled = false;
                                         btn.textContent = 'BAYAR VIA QRIS RP 28.000';
+                                        if (loadingNote) loadingNote.classList.add('d-none');
                                     }
                                 });
 

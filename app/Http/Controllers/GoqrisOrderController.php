@@ -126,13 +126,16 @@ class GoqrisOrderController extends Controller
                 'qris_expires_at' => Carbon::parse($data['expires_at'])->setTimezone(config('app.timezone')),
             ]);
 
-            try {
-                TelegramNotifier::notifyNewOrder($order);
-            } catch (\Throwable $e) {
-                Log::warning('Gagal kirim notifikasi Telegram order baru omfenz: ' . $e->getMessage());
-            }
+            $orderForNotif = $order->fresh();
+            dispatch(static function () use ($orderForNotif) {
+                try {
+                    TelegramNotifier::notifyNewOrder($orderForNotif);
+                } catch (\Throwable $e) {
+                    Log::warning('Gagal kirim notifikasi Telegram order baru omfenz: ' . $e->getMessage());
+                }
+            })->afterResponse();
 
-            return response()->json($this->formatOrderResponse($order->fresh()));
+            return response()->json($this->formatOrderResponse($orderForNotif));
         }
 
         Log::warning('GoQRIS order rejected on omfenz', [
