@@ -1991,7 +1991,7 @@
                                 </div>
                                 <button type="submit" id="btn-checkout" class="cta-button w-100"
                                     style="border:none; margin-top: 10px;">
-                                    LANJUT PEMBAYARAN RP 28.000
+                                    BAYAR VIA QRIS RP 28.000
                                 </button>
                                 <div class="mt-2 text-center" style="font-size: 0.8rem; color: #166534;">
                                     💡 <strong>QRIS Otomatis:</strong> Scan langsung di halaman ini, terverifikasi otomatis dalam hitungan detik.
@@ -2039,13 +2039,22 @@
                                 Menunggu pembayaran otomatis...
                             </div>
 
-                            <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+                            <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center mb-3">
                                 <button type="button" id="btn-download-qris" class="btn btn-outline-primary rounded-pill px-4 fw-bold">
                                     Download QRIS
                                 </button>
                                 <button type="button" id="btn-reset-qris" class="btn btn-outline-secondary rounded-pill px-4 fw-bold">
                                     Ubah Data
                                 </button>
+                            </div>
+
+                            <div class="text-start rounded-3 p-3 mx-auto" style="max-width: 360px; background: #f8fafc; border: 1px solid #e2e8f0; font-size: 0.82rem; color: #334155;">
+                                <div class="fw-bold mb-1" style="color: #1e293b;">Cara Bayar dari 1 HP:</div>
+                                <ol class="mb-0 ps-3" style="line-height: 1.55;">
+                                    <li>Klik <strong>Download QRIS</strong> (atau screenshot kode QR di atas).</li>
+                                    <li>Buka <strong>m-Banking / DANA / GoPay / OVO / ShopeePay</strong> &rarr; pilih <strong>QRIS</strong> &rarr; <strong>Upload dari Galeri</strong>.</li>
+                                    <li>Nominal <strong>otomatis terisi</strong> &rarr; bayar &rarr; kembali ke halaman ini, tombol <strong>Google Drive</strong> langsung muncul!</li>
+                                </ol>
                             </div>
                         </div>
 
@@ -2187,7 +2196,7 @@
                                             const firstErr = data.errors ? Object.values(data.errors)[0][0] : null;
                                             showError(firstErr || data.message || 'Gagal membuat pembayaran QRIS.');
                                             btn.disabled = false;
-                                            btn.textContent = 'LANJUT PEMBAYARAN RP 28.000';
+                                            btn.textContent = 'BAYAR VIA QRIS RP 28.000';
                                             return;
                                         }
 
@@ -2209,7 +2218,7 @@
                                         showError('Koneksi bermasalah. Silakan coba lagi.');
                                     } finally {
                                         btn.disabled = false;
-                                        btn.textContent = 'LANJUT PEMBAYARAN RP 28.000';
+                                        btn.textContent = 'BAYAR VIA QRIS RP 28.000';
                                     }
                                 });
 
@@ -2284,7 +2293,7 @@
                 <strong class="d-block fs-6 mb-3">Cara Pemesanan Sangat Mudah & Otomatis:</strong>
                 <ol class="mb-3 ps-3">
                     <li>Isi formulir pemesanan di atas (<strong>Nama, Email Aktif &amp; No. WhatsApp</strong>).</li>
-                    <li>Klik tombol hijau <strong>LANJUT PEMBAYARAN RP 28.000</strong>.</li>
+                    <li>Klik tombol hijau <strong>BAYAR VIA QRIS RP 28.000</strong>.</li>
                     <li>Kode <strong>QRIS</strong> langsung muncul di halaman ini (bisa di-download atau scan langsung).</li>
                     <li>Selesaikan pembayaran sesuai nominal unik yang tampil di layar.</li>
                     <li><strong>Selesai!</strong> Link akses Google Drive (99.000++ aktivitas anak) langsung tampil di layar &amp; otomatis dikirim ke email Bunda.</li>
