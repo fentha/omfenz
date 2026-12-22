@@ -20,7 +20,7 @@ class PaymentController extends Controller
             'phone' => 'required|string|max:20',
         ]);
 
-        $amount = 39000; // Harga produk
+        $amount = 28000; // Harga produk
 
         // Cek apakah ada order pending yang sudah punya payment_url untuk email ini
         $existingOrder = Order::where('email', $request->email)
@@ -163,7 +163,7 @@ class PaymentController extends Controller
         }
 
         if ($order->status === 'success') {
-            return view('payment-success');
+            return view('payment-success', compact('order'));
         } elseif ($order->status === 'pending') {
             return view('payment-pending', compact('order'));
         } else {
@@ -179,7 +179,7 @@ class PaymentController extends Controller
             'phone' => 'required|string|max:20',
         ]);
 
-        $amount = 39000; // Harga produk
+        $amount = 28000; // Harga produk
 
         // Cek apakah ada order pending yang sudah punya payment_url untuk email ini
         $existingOrder = Order::where('email', $request->email)

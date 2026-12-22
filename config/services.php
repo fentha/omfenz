@@ -28,6 +28,18 @@ return [
         'key' => env('RESEND_KEY'),
     ],
 
+    'mailketing' => [
+        'api_token' => env('MAILKETING_API_TOKEN'),
+        'from_email' => env('MAILKETING_FROM_EMAIL', 'info@omfenz.com'),
+        'from_name' => env('MAILKETING_FROM_NAME', 'Omfenz Digital'),
+    ],
+
+    'meta' => [
+        'pixel_id' => env('META_PIXEL_ID', '2123472395268686'),
+        'capi_token' => env('META_CAPI_ACCESS_TOKEN'),
+        'test_event_code' => env('META_CAPI_TEST_EVENT_CODE'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

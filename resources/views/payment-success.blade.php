@@ -23,7 +23,24 @@
         'https://connect.facebook.net/en_US/fbevents.js');
         fbq('init', '2123472395268686');
         fbq('track', 'PageView');
-        fbq('track', 'Purchase', {value: 39000, currency: 'IDR'});
+        @if (isset($order) && $order->status === 'success')
+            (function () {
+                var eventId = @json($order->goqris_ref_id ?: ('order-' . $order->id));
+                var storageKey = 'omfenz-purchase:' + eventId;
+                try {
+                    if (localStorage.getItem(storageKey)) return;
+                } catch (e) {}
+                fbq('track', 'Purchase', {
+                    content_name: 'Paket 99.000++ Aktivitas Anak',
+                    content_type: 'product',
+                    value: {{ (int) ($order->qris_total ?: $order->amount) }},
+                    currency: 'IDR'
+                }, { eventID: eventId });
+                try {
+                    localStorage.setItem(storageKey, '1');
+                } catch (e) {}
+            })();
+        @endif
     </script>
     <noscript><img height="1" width="1" style="display:none"
         src="https://www.facebook.com/tr?id=2123472395268686&ev=PageView&noscript=1"

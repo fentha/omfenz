@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\GoqrisOrderController;
 use Illuminate\Support\Facades\Route;
 
 // Public Pages
@@ -40,6 +41,9 @@ Route::get('/refund-policy', function () {
 
 // Checkout & Payment Callbacks
 Route::post('/checkout', [PaymentController::class, 'checkout'])->name('checkout');
+Route::post('/aktivitas-anak/qris', [GoqrisOrderController::class, 'create'])->name('aktivitas.qris.create');
+Route::get('/aktivitas-anak/qris/{refId}/status', [GoqrisOrderController::class, 'status'])->name('aktivitas.qris.status');
+Route::post('/qris/callback', [GoqrisOrderController::class, 'callback'])->name('qris.callback');
 Route::post('/checkout/dev', [PaymentController::class, 'checkoutDev'])->name('checkout.dev.slash');
 Route::post('/checkout-dev', [PaymentController::class, 'checkoutDev'])->name('checkout.dev');
 Route::post('/payment/callback', [PaymentController::class, 'callback'])->name('payment.callback');
@@ -66,6 +70,34 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Orders Management
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+    Route::get('/test-email', function (\Illuminate\Http\Request $request) {
+        $to = $request->query('to', 'fenthalari@gmail.com');
+        $order = \App\Models\Order::latest()->first() ?? new \App\Models\Order([
+            'id' => 9999,
+            'name' => 'Fentha (Test)',
+            'email' => $to,
+            'phone' => '085643661105',
+            'amount' => 28123,
+            'status' => 'success',
+            'payment_method' => 'GOQRIS QRIS',
+            'paid_at' => now(),
+        ]);
+
+        try {
+            $ok = \App\Services\MailketingService::sendMailable($to, new \App\Mail\OrderSuccessMail($order));
+            return response()->json([
+                'status' => $ok ? 'success' : 'failed',
+                'via' => config('services.mailketing.api_token') ? 'mailketing_api_v2' : config('mail.default'),
+                'from' => config('services.mailketing.from_email'),
+                'to' => $to,
+            ], $ok ? 200 : 500);
+        } catch (\Throwable $e) {
+            return response()->json([
+                'status' => 'error',
+                'message' => $e->getMessage(),
+            ], 500);
+        }
+    })->name('test.email');
     Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
     Route::post('/orders/{order}/sync', [OrderController::class, 'syncStatus'])->name('orders.syncStatus');
     Route::post('/orders/{order}/resend-email', [OrderController::class, 'resendEmail'])->name('orders.resendEmail');

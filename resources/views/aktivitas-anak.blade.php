@@ -1512,7 +1512,11 @@
                     99.000++ Lembar<br>Aktivitas Anak
                     <span>Super Lengkap & Siap Cetak</span>
                 </h1>
-                <p class="hero-subtitle">Bantu Anak Belajar Menulis, Berhitung & Fokus Tanpa Terus Main Gadget!</p>
+                <p class="hero-subtitle">Bantu Anak Belajar Menulis, Berhitung &amp; Fokus Tanpa Terus Main Gadget!</p>
+                <div class="d-inline-block px-3 py-1 rounded-pill fw-bold mb-2"
+                    style="background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;font-size:13px;">
+                    Cocok untuk Usia 2–8 Tahun (PAUD, TK &amp; SD Awal)
+                </div>
             </div>
             <div class="hero-image-wrap">
                 <img src="{{ url('assets/aktivitas-anak/mockup-buku.webp') }}" 
@@ -1535,7 +1539,7 @@
                 </div>
             </div>
 
-            <div class="promo-badge">PROMO SPESIAL HARI INI: HEMAT HINGGA 67%!</div>
+            <div class="promo-badge">PROMO SPESIAL HARI INI: HEMAT HINGGA 80%!</div>
 
             <div class="problem-box mt-2">
                 <strong>Kalau anak cepat bosan belajar, bukan berarti anaknya malas.</strong><br>
@@ -1553,6 +1557,48 @@
                 rumah tanpa harus beli buku satu-satu.
             </p>
 
+            <div class="divider"></div>
+
+            <h2 class="section-title">Intip Contoh Isi Lembar Aktivitas:</h2>
+            <div class="rounded-4 border bg-light p-2 p-sm-3 shadow-sm mb-2">
+                <div id="previewWorksheetCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3500" data-bs-touch="true">
+                    <div class="carousel-inner rounded-3 bg-white">
+                        @php
+                            $previewLabels = [
+                                1 => 'Urutan Angka (1–20)',
+                                2 => 'Pesta Angka — Latihan Perkalian',
+                                3 => 'Penjumlahan 3 Digit',
+                                4 => 'Latihan Menulis Kata Bahasa Inggris',
+                                5 => 'Pencocokan Kendaraan',
+                                6 => 'Menghitung & Mencocokkan Gambar',
+                                7 => 'Menebalkan Angka (Tracing)',
+                                8 => 'Hitung Jumlah Sayuran & Gunting Tempel',
+                                9 => 'Menghitung Buah (Ten Frame)',
+                                10 => 'Matematika Prasekolah — Pengurangan & Mewarnai',
+                            ];
+                        @endphp
+                        @foreach ($previewLabels as $idx => $label)
+                            <div class="carousel-item {{ $idx === 1 ? 'active' : '' }}">
+                                <img src="{{ url('assets/aktivitas-anak/preview-' . $idx . '.webp') }}"
+                                    class="d-block w-100"
+                                    alt="Contoh lembar aktivitas: {{ $label }}"
+                                    style="max-height: 520px; object-fit: contain; background: #ffffff;"
+                                    @if ($idx > 1) loading="lazy" @endif>
+                                <div class="text-center small fw-bold text-secondary py-2 px-2 border-top bg-white">
+                                    {{ $idx }} / {{ count($previewLabels) }} &bull; {{ $label }}
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#previewWorksheetCarousel" data-bs-slide="prev" aria-label="Slide sebelumnya">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#previewWorksheetCarousel" data-bs-slide="next" aria-label="Slide berikutnya">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+            <p class="text-center text-secondary small mb-0">Geser kiri/kanan untuk melihat contoh lainnya &mdash; semua desain HD siap cetak A4.</p>
 
             <div class="divider"></div>
 
@@ -1780,10 +1826,10 @@
                     <span>Dipilih untuk aktivitas belajar anak di rumah</span>
                 </div>
                 <div class="hero-price-label">Sekali Bayar, Akses Selamanya</div>
-                <p class="hero-price">Rp 39.000</p>
+                <p class="hero-price">Rp 28.000</p>
                 <div class="countdown-box" data-countdown>
-                    <strong>Promo Diskon Rp100.000 Berakhir Dalam:</strong>
-                    <p>Ambil sebelum timer habis agar harga spesial Rp39.000 tetap aktif hari ini.</p>
+                    <strong>Promo Diskon Rp111.000 Berakhir Dalam:</strong>
+                    <p>Ambil sebelum timer habis agar harga spesial Rp28.000 tetap aktif hari ini.</p>
                     <div class="countdown-timer" aria-label="Sisa waktu promo hari ini">
                         <div class="countdown-unit"><span data-countdown-hours>00</span><small>Jam</small></div>
                         <div class="countdown-unit"><span data-countdown-minutes>00</span><small>Menit</small></div>
@@ -1808,64 +1854,288 @@
                 </div>
                 <div class="card shadow-sm border-0 mt-4 mb-3" id="checkout-form-section">
                     <div class="card-body p-4 text-start" style="background-color: #ffffff; border-radius: 12px;">
-                        <h4 class="fw-bold mb-3 text-center" style="color: #2d3748;">Isi Data Pengiriman</h4>
-                        @if (session('error'))
-                            <div class="alert alert-danger">{{ session('error') }}</div>
-                        @endif
-                        <form action="{{ route('checkout') }}" method="POST"
-                            onsubmit="return handleCheckoutSubmit(this);">
-                            @csrf
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Nama Lengkap</label>
-                                <input type="text" name="name" class="form-control form-control-lg" required
-                                    placeholder="Contoh: Bunda Ayu">
+                        {{-- STEP 1: FORM DATA DIRI --}}
+                        <div id="qris-step-form">
+                            <h4 class="fw-bold mb-3 text-center" style="color: #2d3748;">Isi Data Pengiriman</h4>
+                            <div id="qris-error-alert" class="alert alert-danger d-none"></div>
+                            @if (session('error'))
+                                <div class="alert alert-danger">{{ session('error') }}</div>
+                            @endif
+                            <form id="qris-checkout-form" action="{{ route('aktivitas.qris.create') }}" method="POST">
+                                @csrf
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Nama Lengkap</label>
+                                    <input type="text" name="name" id="qris-input-name" class="form-control form-control-lg" required
+                                        placeholder="Contoh: Bunda Ayu">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold">Alamat Email Aktif</label>
+                                    <input type="email" name="email" id="qris-input-email" class="form-control form-control-lg" required
+                                        placeholder="Contoh: ayu@gmail.com">
+                                    <div class="form-text" style="color: #e53e3e; font-weight: bold; font-size: 0.85rem;">
+                                        Pastikan email aktif karena akses akan dikirim ke sini.</div>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Nomor WhatsApp</label>
+                                    <input type="text" name="phone" id="qris-input-phone" class="form-control form-control-lg" required
+                                        placeholder="Contoh: 08123456789">
+                                </div>
+                                <button type="submit" id="btn-checkout" class="cta-button w-100"
+                                    style="border:none; margin-top: 10px;">
+                                    LANJUT PEMBAYARAN RP 28.000
+                                </button>
+                                <div class="mt-2 text-center" style="font-size: 0.8rem; color: #166534;">
+                                    💡 <strong>QRIS Otomatis:</strong> Scan langsung di halaman ini, verifikasi instan 24 jam.
+                                </div>
+
+                                <div class="mt-3 text-center">
+                                    <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 8px;">Bisa dibayar dari semua aplikasi berlogo QRIS:</p>
+                                    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;">
+                                        <span style="display:inline-flex;align-items:center;background:#E41E26;color:#fff;font-weight:800;font-size:0.65rem;padding:3px 7px;border-radius:5px;letter-spacing:0.5px;">QRIS</span>
+                                        <span style="display:inline-flex;align-items:center;background:#108FE9;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">DANA</span>
+                                        <span style="display:inline-flex;align-items:center;background:#EE4D2D;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">ShopeePay</span>
+                                        <span style="display:inline-flex;align-items:center;background:#00A5CF;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">GoPay</span>
+                                        <span style="display:inline-flex;align-items:center;background:#4C3494;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">OVO</span>
+                                        <span style="display:inline-flex;align-items:center;background:#006EB8;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">BCA</span>
+                                        <span style="display:inline-flex;align-items:center;background:#003D7C;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">Mandiri</span>
+                                        <span style="display:inline-flex;align-items:center;background:#003087;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">BRI</span>
+                                        <span style="display:inline-flex;align-items:center;background:#F37021;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">BNI</span>
+                                        <span style="display:inline-flex;align-items:center;background:#4A7C59;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">BSI</span>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        {{-- STEP 2: TAMPIL QRIS DI HALAMAN YANG SAMA --}}
+                        <div id="qris-step-pay" class="d-none text-center">
+                            <div class="d-inline-block px-3 py-1 rounded-pill mb-2 fw-bold"
+                                style="background:#dcfce7;color:#166534;font-size:0.8rem;">
+                                Scan QRIS untuk Membayar
                             </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Alamat Email Aktif</label>
-                                <input type="email" name="email" class="form-control form-control-lg" required
-                                    placeholder="Contoh: ayu@gmail.com">
-                                <div class="form-text" style="color: #e53e3e; font-weight: bold; font-size: 0.85rem;">
-                                    Pastikan email aktif karena akses akan dikirim ke sini.</div>
-                            </div>
-                            <div class="mb-4">
-                                <label class="form-label fw-bold">Nomor WhatsApp</label>
-                                <input type="text" name="phone" class="form-control form-control-lg" required
-                                    placeholder="Contoh: 08123456789">
-                            </div>
-                            <button type="submit" id="btn-checkout" class="cta-button w-100"
-                                style="border:none; margin-top: 10px;"
-                                onclick="if (typeof fbq === 'function') fbq('track', 'InitiateCheckout', {value: 39000, currency: 'IDR'});">
-                                LANJUT PEMBAYARAN RP 39.000
-                            </button>
-                            <div class="mt-2 text-center" style="font-size: 0.8rem; color: #166534;">
-                                💡 <strong>Rekomendasi:</strong> Pilih <strong>QRIS</strong> saat bayar untuk proses instan tanpa tambahan biaya apapun.
+                            <h4 class="fw-bold mb-1" style="color: #1a365d;">Total Pembayaran</h4>
+                            <div id="qris-total-text" class="fw-black mb-1"
+                                style="font-size: 2rem; font-weight: 900; color: #c05621; line-height: 1.1;">Rp 28.000</div>
+                            <div class="small text-danger fw-bold mb-3">
+                                Bayar sesuai nominal hingga 3 digit terakhir agar otomatis terverifikasi.
                             </div>
 
-                            {{-- Logo Metode Pembayaran --}}
-                            <div class="mt-3 text-center">
-                                <p style="font-size: 0.75rem; color: #6b7280; margin-bottom: 8px;">Tersedia metode pembayaran:</p>
-                                <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px;">
-                                    <span style="display:inline-flex;align-items:center;background:#E41E26;color:#fff;font-weight:800;font-size:0.65rem;padding:3px 7px;border-radius:5px;letter-spacing:0.5px;">QRIS</span>
-                                    <span style="display:inline-flex;align-items:center;background:#108FE9;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">DANA</span>
-                                    <span style="display:inline-flex;align-items:center;background:#EE4D2D;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">ShopeePay</span>
-                                    <span style="display:inline-flex;align-items:center;background:#006EB8;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">BCA</span>
-                                    <span style="display:inline-flex;align-items:center;background:#003D7C;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">Mandiri</span>
-                                    <span style="display:inline-flex;align-items:center;background:#003087;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">BRI</span>
-                                    <span style="display:inline-flex;align-items:center;background:#F37021;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">BNI</span>
-                                    <span style="display:inline-flex;align-items:center;background:#4A7C59;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">BSI</span>
-                                    <span style="display:inline-flex;align-items:center;background:#EE1C25;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">Indomaret</span>
-                                    <span style="display:inline-flex;align-items:center;background:#EF3124;color:#fff;font-weight:700;font-size:0.65rem;padding:3px 7px;border-radius:5px;">Alfamart</span>
-                                </div>
+                            <div class="mx-auto p-3 rounded-4 border bg-white shadow-sm mb-3" style="max-width: 300px;">
+                                <canvas id="omfenz-qris-canvas" class="mx-auto d-block" style="max-width:100%;height:auto;"></canvas>
+                                <div class="small text-muted mt-2">Batas waktu: <strong id="qris-timer" class="text-danger">--:--</strong></div>
                             </div>
-                        </form>
+
+                            <div id="qris-status-pill" class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-3"
+                                style="background:#eff6ff;color:#1d4ed8;font-size:0.85rem;font-weight:700;">
+                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                Menunggu pembayaran otomatis...
+                            </div>
+
+                            <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
+                                <button type="button" id="btn-download-qris" class="btn btn-outline-primary rounded-pill px-4 fw-bold">
+                                    Download QRIS
+                                </button>
+                                <button type="button" id="btn-reset-qris" class="btn btn-outline-secondary rounded-pill px-4 fw-bold">
+                                    Ubah Data
+                                </button>
+                            </div>
+                        </div>
+
+                        {{-- STEP 3: PEMBAYARAN BERHASIL --}}
+                        <div id="qris-step-success" class="d-none text-center py-3">
+                            <div style="font-size: 3rem; line-height: 1;" class="mb-2">✅</div>
+                            <h4 class="fw-bold text-success mb-2">Pembayaran Berhasil!</h4>
+                            <p class="text-secondary small mb-3">
+                                Terima kasih, pembayaran Anda sudah kami terima. Link akses <strong>99.000++ Aktivitas Anak</strong> juga telah dikirim ke email Anda, atau klik langsung tombol di bawah ini:
+                            </p>
+                            <a id="qris-product-link" href="#" target="_blank" rel="noopener noreferrer" class="cta-button w-100 mb-2" style="border:none;">
+                                BUKA AKSES GOOGLE DRIVE SEKARANG
+                            </a>
+                            <a id="qris-success-link" href="{{ url('/payment/success') }}" class="btn btn-outline-primary rounded-pill w-100 fw-bold">
+                                Lihat Detail Pesanan
+                            </a>
+                        </div>
+
+                        <script src="{{ asset('js/qrcode.min.js') }}"></script>
                         <script>
-                            function handleCheckoutSubmit(form) {
-                                var btn = document.getElementById('btn-checkout');
-                                if (btn.disabled) return false; // cegah double submit
-                                btn.disabled = true;
-                                btn.textContent = 'MEMPROSES...';
-                                return true;
-                            }
+                            (function () {
+                                const form = document.getElementById('qris-checkout-form');
+                                const btn = document.getElementById('btn-checkout');
+                                const errorAlert = document.getElementById('qris-error-alert');
+                                const stepForm = document.getElementById('qris-step-form');
+                                const stepPay = document.getElementById('qris-step-pay');
+                                const stepSuccess = document.getElementById('qris-step-success');
+                                const totalText = document.getElementById('qris-total-text');
+                                const timerEl = document.getElementById('qris-timer');
+                                const statusPill = document.getElementById('qris-status-pill');
+                                const canvas = document.getElementById('omfenz-qris-canvas');
+                                const btnDownload = document.getElementById('btn-download-qris');
+                                const btnReset = document.getElementById('btn-reset-qris');
+                                const productLink = document.getElementById('qris-product-link');
+                                const successLink = document.getElementById('qris-success-link');
+
+                                let pollHandle = null;
+                                let timerHandle = null;
+                                let activeOrder = null;
+
+                                function formatRupiah(n) {
+                                    return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+                                }
+
+                                function stopTimers() {
+                                    if (pollHandle) { clearInterval(pollHandle); pollHandle = null; }
+                                    if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+                                }
+
+                                function showError(msg) {
+                                    errorAlert.textContent = msg;
+                                    errorAlert.classList.remove('d-none');
+                                }
+
+                                function startCountdown(expiresIso, remainingSeconds) {
+                                    if (timerHandle) clearInterval(timerHandle);
+                                    const endMs = typeof remainingSeconds === 'number' && remainingSeconds > 0
+                                        ? Date.now() + (remainingSeconds * 1000)
+                                        : new Date(expiresIso).getTime();
+                                    function tick() {
+                                        const diff = Math.max(0, Math.floor((endMs - Date.now()) / 1000));
+                                        const m = String(Math.floor(diff / 60)).padStart(2, '0');
+                                        const s = String(diff % 60).padStart(2, '0');
+                                        timerEl.textContent = m + ':' + s;
+                                        if (diff <= 0) {
+                                            stopTimers();
+                                            statusPill.style.background = '#fef2f2';
+                                            statusPill.style.color = '#b91c1c';
+                                            statusPill.textContent = 'Waktu QRIS habis. Klik "Ubah Data" untuk membuat ulang.';
+                                        }
+                                    }
+                                    tick();
+                                    timerHandle = setInterval(tick, 1000);
+                                }
+
+                                function startPolling(statusUrl, order) {
+                                    if (pollHandle) clearInterval(pollHandle);
+                                    pollHandle = setInterval(async function () {
+                                        try {
+                                            const res = await fetch(statusUrl, { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
+                                            if (!res.ok) return;
+                                            const data = await res.json();
+                                            if (data.status === 'success') {
+                                                stopTimers();
+                                                if (typeof fbq === 'function') {
+                                                    const storageKey = 'omfenz-purchase:' + order.ref_id;
+                                                    let alreadySent = false;
+                                                    try { alreadySent = !!localStorage.getItem(storageKey); } catch (e) {}
+                                                    if (!alreadySent) {
+                                                        fbq('track', 'Purchase', {
+                                                            content_name: 'Paket 99.000++ Aktivitas Anak',
+                                                            content_type: 'product',
+                                                            value: Number(order.total_amount || 28000),
+                                                            currency: 'IDR'
+                                                        }, { eventID: order.ref_id });
+                                                        try { localStorage.setItem(storageKey, '1'); } catch (e) {}
+                                                    }
+                                                }
+                                                if (data.product_url && productLink) {
+                                                    productLink.href = data.product_url;
+                                                }
+                                                successLink.href = data.redirect_url || order.success_url || '/payment/success';
+                                                stepPay.classList.add('d-none');
+                                                stepSuccess.classList.remove('d-none');
+                                            } else if (data.status === 'expired' || data.status === 'failed') {
+                                                stopTimers();
+                                                statusPill.style.background = '#fef2f2';
+                                                statusPill.style.color = '#b91c1c';
+                                                statusPill.textContent = 'QRIS sudah tidak berlaku. Klik "Ubah Data" untuk buat baru.';
+                                            }
+                                        } catch (e) {}
+                                    }, 3000);
+                                }
+
+                                form.addEventListener('submit', async function (e) {
+                                    e.preventDefault();
+                                    errorAlert.classList.add('d-none');
+                                    if (btn.disabled) return;
+                                    btn.disabled = true;
+                                    btn.textContent = 'MEMBUAT QRIS...';
+
+                                    if (typeof fbq === 'function') {
+                                        fbq('track', 'InitiateCheckout', { value: 28000, currency: 'IDR' });
+                                    }
+
+                                    try {
+                                        const csrf = form.querySelector('input[name="_token"]').value;
+                                        const payload = {
+                                            name: document.getElementById('qris-input-name').value.trim(),
+                                            email: document.getElementById('qris-input-email').value.trim(),
+                                            phone: document.getElementById('qris-input-phone').value.trim(),
+                                        };
+                                        const res = await fetch(form.action, {
+                                            method: 'POST',
+                                            headers: {
+                                                'Content-Type': 'application/json',
+                                                'Accept': 'application/json',
+                                                'X-CSRF-TOKEN': csrf,
+                                            },
+                                            body: JSON.stringify(payload),
+                                        });
+                                        const data = await res.json();
+                                        if (!res.ok) {
+                                            const firstErr = data.errors ? Object.values(data.errors)[0][0] : null;
+                                            showError(firstErr || data.message || 'Gagal membuat pembayaran QRIS.');
+                                            btn.disabled = false;
+                                            btn.textContent = 'LANJUT PEMBAYARAN RP 28.000';
+                                            return;
+                                        }
+
+                                        activeOrder = data;
+                                        totalText.textContent = formatRupiah(data.total_amount);
+                                        statusPill.style.background = '#eff6ff';
+                                        statusPill.style.color = '#1d4ed8';
+                                        statusPill.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Menunggu pembayaran otomatis...';
+
+                                        if (typeof QRCode !== 'undefined' && data.qr_string) {
+                                            QRCode.toCanvas(canvas, data.qr_string, { width: 250, margin: 2 }, function () {});
+                                        }
+
+                                        stepForm.classList.add('d-none');
+                                        stepPay.classList.remove('d-none');
+                                        startCountdown(data.expires_at, data.remaining_seconds);
+                                        startPolling(data.status_url, data);
+                                    } catch (err) {
+                                        showError('Koneksi bermasalah. Silakan coba lagi.');
+                                    } finally {
+                                        btn.disabled = false;
+                                        btn.textContent = 'LANJUT PEMBAYARAN RP 28.000';
+                                    }
+                                });
+
+                                btnDownload.addEventListener('click', function () {
+                                    if (!activeOrder || !canvas) return;
+                                    const card = document.createElement('canvas');
+                                    card.width = 420; card.height = 510;
+                                    const ctx = card.getContext('2d');
+                                    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, card.width, card.height);
+                                    ctx.fillStyle = '#1a365d'; ctx.fillRect(0, 0, card.width, 76);
+                                    ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
+                                    ctx.font = 'bold 22px Arial'; ctx.fillText('QRIS OMFENZ DIGITAL', card.width / 2, 34);
+                                    ctx.font = '14px Arial'; ctx.fillText('99.000++ Aktivitas Anak', card.width / 2, 56);
+                                    ctx.drawImage(canvas, (card.width - 300) / 2, 98, 300, 300);
+                                    ctx.fillStyle = '#c05621'; ctx.font = 'bold 28px Arial';
+                                    ctx.fillText(formatRupiah(activeOrder.total_amount), card.width / 2, 434);
+                                    ctx.fillStyle = '#475569'; ctx.font = '14px Arial';
+                                    ctx.fillText('Nominal otomatis terisi saat scan', card.width / 2, 466);
+                                    const link = document.createElement('a');
+                                    link.download = 'QRIS-Omfenz-' + activeOrder.total_amount + '.png';
+                                    link.href = card.toDataURL('image/png');
+                                    link.click();
+                                });
+
+                                btnReset.addEventListener('click', function () {
+                                    stopTimers();
+                                    stepPay.classList.add('d-none');
+                                    stepForm.classList.remove('d-none');
+                                });
+                            })();
                         </script>
                     </div>
                 </div>
@@ -1910,9 +2180,9 @@
                 <strong class="d-block fs-6 mb-3">Cara Pemesanan Sangat Mudah & Otomatis:</strong>
                 <ol class="mb-3 ps-3">
                     <li>Isi formulir pemesanan di atas (<strong>Nama, Email Aktif &amp; No. WhatsApp</strong>).</li>
-                    <li>Klik tombol hijau <strong>LANJUT PEMBAYARAN RP 39.000</strong>.</li>
-                    <li>Pilih metode pembayaran favorit (<strong>QRIS, Virtual Account Bank, E-Wallet, atau Minimarket</strong>).</li>
-                    <li>Selesaikan pembayaran sesuai petunjuk yang muncul di layar.</li>
+                    <li>Klik tombol hijau <strong>LANJUT PEMBAYARAN RP 28.000</strong>.</li>
+                    <li>Kode <strong>QRIS</strong> langsung muncul di halaman ini (bisa di-download atau scan langsung).</li>
+                    <li>Selesaikan pembayaran sesuai nominal unik yang tampil di layar.</li>
                     <li><strong>Selesai!</strong> Link akses Google Drive (99.000++ aktivitas anak) langsung otomatis dikirim ke email Bunda detik itu juga.</li>
                 </ol>
                 <div class="p-2 px-3 rounded-3 mt-3" style="background: #f0fdf4; border: 1px dashed #16a34a; font-size: 0.85rem; color: #166534;">
@@ -1981,7 +2251,7 @@
     <div class="sticky-cta">
         <div class="sticky-cta-row">
             <a href="#checkout-form-section" class="cta-button" style="flex: 1;">BELI
-                RP39.000</a>
+                RP28.000</a>
             <button class="share-btn-sticky" type="button" data-share-trigger
                 aria-label="Bagikan halaman aktivitas anak">
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1993,7 +2263,7 @@
                 </svg>
             </button>
         </div>
-        <p class="sticky-note">Harga promo Rp39.000. Akses instan dikirim ke email.</p>
+        <p class="sticky-note">Harga promo Rp28.000. Akses instan dikirim ke email.</p>
     </div>
 
     <div class="share-backdrop" data-share-backdrop hidden></div>
@@ -2037,50 +2307,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var slider = document.getElementById('aktivitasSlider');
-            if (!slider) return;
-
-            var items = Array.prototype.slice.call(slider.querySelectorAll('.carousel-item'));
-            var buttons = Array.prototype.slice.call(slider.querySelectorAll('[data-bs-slide-to]'));
-            var prev = slider.querySelector('[data-bs-slide="prev"]');
-            var next = slider.querySelector('[data-bs-slide="next"]');
-            var active = Math.max(0, items.findIndex(function(item) {
-                return item.classList.contains('active');
-            }));
-
-            function show(index) {
-                active = (index + items.length) % items.length;
-                items.forEach(function(item, itemIndex) {
-                    item.classList.toggle('active', itemIndex === active);
-                });
-                buttons.forEach(function(button, buttonIndex) {
-                    var isActive = buttonIndex === active;
-                    button.classList.toggle('active', isActive);
-                    if (isActive) {
-                        button.setAttribute('aria-current', 'true');
-                    } else {
-                        button.removeAttribute('aria-current');
-                    }
-                });
-            }
-
-            buttons.forEach(function(button, index) {
-                button.addEventListener('click', function() {
-                    show(index);
-                });
-            });
-
-            if (prev) prev.addEventListener('click', function() {
-                show(active - 1);
-            });
-            if (next) next.addEventListener('click', function() {
-                show(active + 1);
-            });
-
-            show(active);
-        });
-
         document.addEventListener('DOMContentLoaded', function() {
             var timers = Array.prototype.slice.call(document.querySelectorAll('[data-countdown]'));
             if (!timers.length) return;
@@ -2225,7 +2451,6 @@
             }
         });
     </script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 
 </html>
