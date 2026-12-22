@@ -2056,11 +2056,8 @@
                             <p class="text-secondary small mb-3">
                                 Terima kasih, pembayaran Anda sudah kami terima. Link akses <strong>99.000++ Aktivitas Anak</strong> juga telah dikirim ke email Anda, atau klik langsung tombol di bawah ini:
                             </p>
-                            <a id="qris-product-link" href="#" target="_blank" rel="noopener noreferrer" class="cta-button w-100 mb-2" style="border:none;">
+                            <a id="qris-product-link" href="#" target="_blank" rel="noopener noreferrer" class="cta-button w-100" style="border:none;">
                                 BUKA AKSES GOOGLE DRIVE SEKARANG
-                            </a>
-                            <a id="qris-success-link" href="{{ url('/payment/success') }}" class="btn btn-outline-primary rounded-pill w-100 fw-bold">
-                                Lihat Detail Pesanan
                             </a>
                         </div>
 
@@ -2080,7 +2077,6 @@
                                 const btnDownload = document.getElementById('btn-download-qris');
                                 const btnReset = document.getElementById('btn-reset-qris');
                                 const productLink = document.getElementById('qris-product-link');
-                                const successLink = document.getElementById('qris-success-link');
 
                                 let pollHandle = null;
                                 let timerHandle = null;
@@ -2147,7 +2143,6 @@
                                                 if (data.product_url && productLink) {
                                                     productLink.href = data.product_url;
                                                 }
-                                                successLink.href = data.redirect_url || order.success_url || '/payment/success';
                                                 stepPay.classList.add('d-none');
                                                 stepSuccess.classList.remove('d-none');
                                             } else if (data.status === 'expired' || data.status === 'failed') {
